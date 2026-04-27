@@ -1,0 +1,22 @@
+server:
+  port: 8080
+  env: development
+
+mongodb:
+  clusters:
+    - name: prod-rs
+      hosts:
+        - "mongo1:27017"
+        - "mongo2:27017"
+        - "mongo3:27017"
+      auth:
+        username: "admin"
+        password: ""        # override via env MONGO_ADMIN_MONGODB_CLUSTERS_0_AUTH_PASSWORD
+        auth_source: "admin"
+      poll_interval_seconds: 30
+
+thresholds:
+  replication_lag_warn_seconds: 10
+  replication_lag_critical_seconds: 60
+  oplog_headroom_warn_hours: 24
+  connection_spike_ratio: 2.0
