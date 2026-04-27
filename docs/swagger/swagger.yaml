@@ -1,0 +1,785 @@
+basePath: /api/v1
+definitions:
+  bson.E:
+    properties:
+      key:
+        type: string
+      value: {}
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.APIError:
+    properties:
+      code:
+        type: string
+      message:
+        type: string
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse:
+    description: Standard envelope for every endpoint.
+    properties:
+      data: {}
+      error:
+        $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+      meta:
+        $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.Meta'
+      success:
+        type: boolean
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.ClusterStatusResponse:
+    description: Replica set status with per-member health and lag.
+    properties:
+      healthy:
+        type: boolean
+      members:
+        items:
+          $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.MemberStatusDTO'
+        type: array
+      my_state:
+        type: integer
+      primary:
+        type: string
+      set_name:
+        type: string
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.ConnectionsDTO:
+    properties:
+      available:
+        type: integer
+      current:
+        type: integer
+      total_created:
+        type: integer
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.FindingDTO:
+    properties:
+      code:
+        type: string
+      level:
+        type: string
+      message:
+        type: string
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.IndexAnalysisResponse:
+    description: Unused index detection and index suggestions from slow queries.
+    properties:
+      suggestions:
+        items:
+          $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.IndexSuggestionDTO'
+        type: array
+      unused_indexes:
+        items:
+          $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.UnusedIndexDTO'
+        type: array
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.IndexStatDTO:
+    properties:
+      access_count:
+        type: integer
+      collection:
+        type: string
+      db:
+        type: string
+      key_spec:
+        items:
+          $ref: '#/definitions/bson.E'
+        type: array
+      name:
+        type: string
+      since:
+        type: string
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.IndexSuggestionDTO:
+    properties:
+      collection:
+        type: string
+      db:
+        type: string
+      reason:
+        type: string
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.LockAnalysisResponse:
+    description: Lock contention analysis across all nodes.
+    properties:
+      findings:
+        items:
+          $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.FindingDTO'
+        type: array
+      hotspot_namespaces:
+        items:
+          $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.NamespaceLockDTO'
+        type: array
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.MemberReplicationAnalysis:
+    properties:
+      host:
+        type: string
+      is_critical:
+        type: boolean
+      is_lagging:
+        type: boolean
+      lag_seconds:
+        type: number
+      oplog_window_hours:
+        type: number
+      state:
+        type: string
+      sync_source:
+        type: string
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.MemberReplicationDTO:
+    properties:
+      host:
+        type: string
+      is_critical:
+        type: boolean
+      is_lagging:
+        type: boolean
+      lag_seconds:
+        type: number
+      oplog_window_hours:
+        type: number
+      state:
+        type: string
+      sync_source:
+        type: string
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.MemberStatusDTO:
+    properties:
+      election_date:
+        type: string
+      health:
+        type: integer
+      host:
+        type: string
+      id:
+        type: integer
+      lag_seconds:
+        type: number
+      self:
+        type: boolean
+      state:
+        type: string
+      sync_source:
+        type: string
+      uptime_seconds:
+        type: integer
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.MemoryDTO:
+    properties:
+      resident_mb:
+        type: integer
+      virtual_mb:
+        type: integer
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.Meta:
+    properties:
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total:
+        type: integer
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.NamespaceLockDTO:
+    properties:
+      namespace:
+        type: string
+      wait_count:
+        type: integer
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.NetworkDTO:
+    properties:
+      bytes_in:
+        type: integer
+      bytes_out:
+        type: integer
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.NodeMetricsDTO:
+    description: Per-node serverStatus metrics.
+    properties:
+      connections:
+        $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.ConnectionsDTO'
+      host:
+        type: string
+      memory:
+        $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.MemoryDTO'
+      network:
+        $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.NetworkDTO'
+      opcounters:
+        $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.OpcountersDTO'
+      queues:
+        $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.QueuesDTO'
+      uptime_seconds:
+        type: integer
+      wiredtiger_cache:
+        $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.WiredTigerCacheDTO'
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.NodeSummaryDTO:
+    properties:
+      health:
+        type: integer
+      host:
+        type: string
+      self:
+        type: boolean
+      state:
+        type: string
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.OpcountersDTO:
+    properties:
+      command:
+        type: integer
+      delete:
+        type: integer
+      getmore:
+        type: integer
+      insert:
+        type: integer
+      query:
+        type: integer
+      update:
+        type: integer
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.OperationDTO:
+    properties:
+      app_name:
+        type: string
+      client:
+        type: string
+      duration_ms:
+        type: integer
+      host:
+        type: string
+      namespace:
+        type: string
+      op_id: {}
+      secs_running:
+        type: number
+      type:
+        type: string
+      waiting_for_lock:
+        type: boolean
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.ProfilerEntryDTO:
+    properties:
+      docs_examined:
+        type: integer
+      duration_ms:
+        type: integer
+      keys_examined:
+        type: integer
+      namespace:
+        type: string
+      op:
+        type: string
+      plan_summary:
+        type: string
+      returned:
+        type: integer
+      timestamp:
+        type: string
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.QueuesDTO:
+    properties:
+      readers:
+        type: integer
+      writers:
+        type: integer
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.ReplicationAnalysisResponse:
+    description: Cluster-wide replication health analysis.
+    properties:
+      findings:
+        items:
+          $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.FindingDTO'
+        type: array
+      healthy:
+        type: boolean
+      members:
+        items:
+          $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.MemberReplicationAnalysis'
+        type: array
+      primary:
+        type: string
+      set_name:
+        type: string
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.ReplicationResponse:
+    description: Per-member replication lag and oplog window.
+    properties:
+      findings:
+        items:
+          $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.FindingDTO'
+        type: array
+      healthy:
+        type: boolean
+      members:
+        items:
+          $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.MemberReplicationDTO'
+        type: array
+      primary:
+        type: string
+      set_name:
+        type: string
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.UnusedIndexDTO:
+    properties:
+      collection:
+        type: string
+      db:
+        type: string
+      host:
+        type: string
+      index_name:
+        type: string
+      key_spec:
+        items:
+          $ref: '#/definitions/bson.E'
+        type: array
+    type: object
+  github_com_duydinhle_mongo-repl-admin_api_dto.WiredTigerCacheDTO:
+    properties:
+      bytes_in_use:
+        type: integer
+      bytes_max:
+        type: integer
+      evictions:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: MongoDB Replica Set Admin & Monitoring API
+  title: mongo-repl-admin API
+  version: "1.0"
+paths:
+  /analysis/indexes:
+    get:
+      description: Returns indexes with zero accesses (candidates for removal) and
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.IndexAnalysisResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+        "503":
+          description: Service Unavailable
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+      summary: Analyze index usage
+      tags:
+      - analysis
+  /analysis/locks:
+    get:
+      description: Collects active operations from all healthy nodes and identifies
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.LockAnalysisResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+        "503":
+          description: Service Unavailable
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+      summary: Analyze lock contention
+      tags:
+      - analysis
+  /analysis/replication:
+    get:
+      description: Evaluates replication lag and node health across the replica set.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.ReplicationAnalysisResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+        "503":
+          description: Service Unavailable
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+      summary: Analyze replication health
+      tags:
+      - analysis
+  /cluster/replication:
+    get:
+      description: Returns per-member replication lag, oplog window, and sync source.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.ReplicationResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+        "503":
+          description: Service Unavailable
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+      summary: Get replication details
+      tags:
+      - cluster
+  /cluster/status:
+    get:
+      description: Returns health, state, uptime and replication lag for every replica
+        set member.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.ClusterStatusResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+        "503":
+          description: Service Unavailable
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+      summary: Get replica set status
+      tags:
+      - cluster
+  /health:
+    get:
+      description: Returns server liveness status.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+      summary: Health check
+      tags:
+      - system
+  /nodes:
+    get:
+      description: Returns every node in the replica set with its current state and
+        health.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.NodeSummaryDTO'
+                  type: array
+              type: object
+        "503":
+          description: Service Unavailable
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+      summary: List replica set nodes
+      tags:
+      - nodes
+  /nodes/{node}/indexes:
+    get:
+      description: Returns $indexStats for every user collection on the given node.
+      parameters:
+      - description: Node host:port
+        in: path
+        name: node
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.IndexStatDTO'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+      summary: Get index stats for a node
+      tags:
+      - nodes
+  /nodes/{node}/metrics:
+    get:
+      description: Returns connections, opcounters, memory, WiredTiger cache, lock
+        queues,
+      parameters:
+      - description: Node host:port (URL-encoded colon, e.g. mongo1%3A27017)
+        in: path
+        name: node
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.NodeMetricsDTO'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+      summary: Get node performance metrics
+      tags:
+      - nodes
+  /nodes/{node}/operations:
+    get:
+      description: Returns currently-running operations from currentOp,
+      parameters:
+      - description: Node host:port
+        in: path
+        name: node
+        required: true
+        type: string
+      - default: 0
+        description: Minimum duration in ms
+        in: query
+        name: min_duration_ms
+        type: integer
+      - description: Filter by namespace (db.collection)
+        in: query
+        name: namespace
+        type: string
+      - description: Filter by op type
+        enum:
+        - query
+        - insert
+        - update
+        - delete
+        - command
+        in: query
+        name: op_type
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.OperationDTO'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+      summary: List active operations on a node
+      tags:
+      - nodes
+  /nodes/{node}/profiler:
+    get:
+      description: Returns recent slow-query records from system.profile.
+      parameters:
+      - description: Node host:port
+        in: path
+        name: node
+        required: true
+        type: string
+      - description: Database name (empty = all user databases)
+        in: query
+        name: db
+        type: string
+      - default: 50
+        description: Max entries to return
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.ProfilerEntryDTO'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIResponse'
+            - properties:
+                error:
+                  $ref: '#/definitions/github_com_duydinhle_mongo-repl-admin_api_dto.APIError'
+              type: object
+      summary: Get profiler slow queries from a node
+      tags:
+      - nodes
+schemes:
+- http
+- https
+swagger: "2.0"

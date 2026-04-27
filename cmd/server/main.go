@@ -22,6 +22,9 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/duydinhle/mongo-repl-admin/api/dto"
+	"github.com/duydinhle/mongo-repl-admin/api/handler"
+	"github.com/duydinhle/mongo-repl-admin/internal/analyzer"
+	"github.com/duydinhle/mongo-repl-admin/internal/collector"
 	"github.com/duydinhle/mongo-repl-admin/internal/config"
 	_ "github.com/duydinhle/mongo-repl-admin/swagger"
 )
@@ -31,6 +34,22 @@ func main() {
 	defer logger.Sync() //nolint:errcheck
 
 	cfg := config.Load()
+
+	if len(cfg.MongoDB.Clusters) == 0 {
+		logger.Fatal("no MongoDB clusters configured")
+	}
+	clusterCfg := cfg.MongoDB.Clusters[0]
+
+	coll, err := collector.New(clusterCfg, logger)
+	if err != nil {
+		logger.Fatal("failed to create collector", zap.Error(err))
+	}
+
+	anlyz := analyzer.New(cfg.Thresholds, logger)
+
+	clusterH := handler.NewClusterHandler(coll, anlyz)
+	nodeH := handler.NewNodeHandler(coll, anlyz)
+	analysisH := handler.NewAnalysisHandler(coll, anlyz)
 
 	e := echo.New()
 	e.HideBanner = true
@@ -48,9 +67,10 @@ func main() {
 	// Health check
 	e.GET("/health", healthHandler)
 
-	// API v1 group — handlers registered here in subsequent phases
 	v1 := e.Group("/api/v1")
-	_ = v1 // handlers will be wired in via handler.Register*Routes(v1, deps)
+	handler.RegisterClusterRoutes(v1, clusterH)
+	handler.RegisterNodeRoutes(v1, nodeH)
+	handler.RegisterAnalysisRoutes(v1, analysisH)
 
 	addr := fmt.Sprintf(":%d", cfg.Server.Port)
 	logger.Info("starting server", zap.String("addr", addr), zap.String("env", cfg.Server.Env))
@@ -65,10 +85,13 @@ func main() {
 	signal.Notify(quit, os.Interrupt, syscall.SIGTERM)
 	<-quit
 
-	logger.Info("shutting down server...")
+	logger.Info("shutting down...")
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
+	if err := coll.Close(ctx); err != nil {
+		logger.Warn("collector close error", zap.Error(err))
+	}
 	if err := e.Shutdown(ctx); err != nil {
 		logger.Error("shutdown error", zap.Error(err))
 		os.Exit(1)
@@ -78,7 +101,7 @@ func main() {
 
 // healthHandler godoc
 // @Summary      Health check
-// @Description  Returns server liveness status
+// @Description  Returns server liveness status.
 // @Tags         system
 // @Produce      json
 // @Success      200  {object}  dto.APIResponse
