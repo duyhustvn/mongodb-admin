@@ -786,15 +786,6 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "bson.E": {
-            "type": "object",
-            "properties": {
-                "key": {
-                    "type": "string"
-                },
-                "value": {}
-            }
-        },
         "github_com_duydinhle_mongo-repl-admin_api_dto.APIError": {
             "type": "object",
             "properties": {
@@ -905,10 +896,8 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "key_spec": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/bson.E"
-                    }
+                    "type": "object",
+                    "additionalProperties": true
                 },
                 "name": {
                     "type": "string"
@@ -1291,10 +1280,8 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "key_spec": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/bson.E"
-                    }
+                    "type": "object",
+                    "additionalProperties": true
                 }
             }
         },

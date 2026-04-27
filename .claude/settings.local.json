@@ -3,7 +3,10 @@
     "allow": [
       "Bash(go mod *)",
       "Bash(go build *)",
-      "Bash(make build *)"
+      "Bash(make build *)",
+      "Bash(go install *)",
+      "Bash(make swagger *)",
+      "Bash(go test *)"
     ]
   }
 }

@@ -1,8 +1,6 @@
 package dto
 
 import (
-	"go.mongodb.org/mongo-driver/v2/bson"
-
 	"github.com/duydinhle/mongo-repl-admin/internal/analyzer"
 )
 
@@ -36,11 +34,11 @@ type IndexAnalysisResponse struct {
 
 // UnusedIndexDTO is an index with zero accesses since last restart.
 type UnusedIndexDTO struct {
-	Host       string `json:"host"`
-	DB         string `json:"db"`
-	Collection string `json:"collection"`
-	IndexName  string `json:"index_name"`
-	KeySpec    bson.D `json:"key_spec"`
+	Host       string                 `json:"host"`
+	DB         string                 `json:"db"`
+	Collection string                 `json:"collection"`
+	IndexName  string                 `json:"index_name"`
+	KeySpec    map[string]interface{} `json:"key_spec"`
 }
 
 // IndexSuggestionDTO is a recommended index from COLLSCAN profiler analysis.
@@ -96,7 +94,7 @@ func MapIndexAnalysis(a *analyzer.IndexAnalysis) IndexAnalysisResponse {
 			DB:         u.DB,
 			Collection: u.Collection,
 			IndexName:  u.IndexName,
-			KeySpec:    u.KeySpec,
+			KeySpec:    bsonDToMap(u.KeySpec),
 		})
 	}
 

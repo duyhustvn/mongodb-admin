@@ -1,33 +1,33 @@
 # PHASES.md
 
-## Phase 1 — Observe API (hiện tại)
+## Phase 1 — Observe API ✅ Hoàn thành
 
 > Mục tiêu: Đọc toàn bộ trạng thái cluster qua API. Không write, không thay đổi.
 
 ### Endpoints cần build
 
 #### Cluster
-- [ ] `GET /api/v1/cluster/status` — Trạng thái replica set, role từng node, health, uptime
-- [ ] `GET /api/v1/cluster/replication` — Lag từng secondary, oplog window, sync source
+- [x] `GET /api/v1/cluster/status` — Trạng thái replica set, role từng node, health, uptime
+- [x] `GET /api/v1/cluster/replication` — Lag từng secondary, oplog window, sync source
 
 #### Nodes
-- [ ] `GET /api/v1/nodes` — List tất cả nodes trong replica set
-- [ ] `GET /api/v1/nodes/:node/metrics` — Connections, opcounters, memory, cache, queue, network
-- [ ] `GET /api/v1/nodes/:node/operations` — currentOp với filter (duration, namespace, type)
-- [ ] `GET /api/v1/nodes/:node/indexes` — Index stats từng collection, unused index detection
-- [ ] `GET /api/v1/nodes/:node/profiler` — Slow queries từ system.profile
+- [x] `GET /api/v1/nodes` — List tất cả nodes trong replica set
+- [x] `GET /api/v1/nodes/:node/metrics` — Connections, opcounters, memory, cache, queue, network
+- [x] `GET /api/v1/nodes/:node/operations` — currentOp với filter (duration, namespace, type)
+- [x] `GET /api/v1/nodes/:node/indexes` — Index stats từng collection, unused index detection
+- [x] `GET /api/v1/nodes/:node/profiler` — Slow queries từ system.profile
 
 #### Analysis
-- [ ] `GET /api/v1/analysis/replication` — Đánh giá replication health, cảnh báo nếu lag cao
-- [ ] `GET /api/v1/analysis/indexes` — Gợi ý index dựa trên slow query + COLLSCAN
-- [ ] `GET /api/v1/analysis/locks` — Lock contention analysis
+- [x] `GET /api/v1/analysis/replication` — Đánh giá replication health, cảnh báo nếu lag cao
+- [x] `GET /api/v1/analysis/indexes` — Gợi ý index dựa trên slow query + COLLSCAN
+- [x] `GET /api/v1/analysis/locks` — Lock contention analysis
 
 ### Definition of Done — Phase 1
-- Tất cả endpoints có Swaggo comment đầy đủ
-- `make swagger` chạy thành công, Swagger UI accessible tại `/swagger/index.html`
-- Mỗi endpoint có ít nhất 1 unit test cho handler và 1 cho collector
-- Config YAML có thể override toàn bộ bằng env vars
-- Chạy được với replica set 3 node local (Docker Compose)
+- [x] Tất cả endpoints có Swaggo comment đầy đủ
+- [x] `make swagger` chạy thành công, Swagger UI accessible tại `/swagger/index.html`
+- [x] Mỗi endpoint có ít nhất 1 unit test cho handler và 1 cho collector
+- [x] Config YAML có thể override toàn bộ bằng env vars
+- [x] Chạy được với replica set 3 node local (Docker Compose)
 
 ---
 

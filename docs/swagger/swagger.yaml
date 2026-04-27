@@ -1,11 +1,5 @@
 basePath: /api/v1
 definitions:
-  bson.E:
-    properties:
-      key:
-        type: string
-      value: {}
-    type: object
   github_com_duydinhle_mongo-repl-admin_api_dto.APIError:
     properties:
       code:
@@ -79,9 +73,8 @@ definitions:
       db:
         type: string
       key_spec:
-        items:
-          $ref: '#/definitions/bson.E'
-        type: array
+        additionalProperties: true
+        type: object
       name:
         type: string
       since:
@@ -332,9 +325,8 @@ definitions:
       index_name:
         type: string
       key_spec:
-        items:
-          $ref: '#/definitions/bson.E'
-        type: array
+        additionalProperties: true
+        type: object
     type: object
   github_com_duydinhle_mongo-repl-admin_api_dto.WiredTigerCacheDTO:
     properties:

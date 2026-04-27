@@ -8,6 +8,16 @@ import (
 	"github.com/duydinhle/mongo-repl-admin/internal/collector"
 )
 
+// bsonDToMap converts a bson.D (ordered key-value slice) to a plain map,
+// producing readable JSON like {"field":1} instead of [{"Key":"field","Value":1}].
+func bsonDToMap(d bson.D) map[string]interface{} {
+	m := make(map[string]interface{}, len(d))
+	for _, e := range d {
+		m[e.Key] = e.Value
+	}
+	return m
+}
+
 // NodeSummaryDTO is a lightweight node descriptor for the list endpoint.
 type NodeSummaryDTO struct {
 	Host     string `json:"host"`
@@ -80,12 +90,12 @@ type OperationDTO struct {
 
 // IndexStatDTO is a single index entry for the indexes endpoint.
 type IndexStatDTO struct {
-	DB          string    `json:"db"`
-	Collection  string    `json:"collection"`
-	Name        string    `json:"name"`
-	KeySpec     bson.D    `json:"key_spec"`
-	AccessCount int64     `json:"access_count"`
-	Since       time.Time `json:"since"`
+	DB          string                 `json:"db"`
+	Collection  string                 `json:"collection"`
+	Name        string                 `json:"name"`
+	KeySpec     map[string]interface{} `json:"key_spec"`
+	AccessCount int64                  `json:"access_count"`
+	Since       time.Time              `json:"since"`
 }
 
 // ProfilerEntryDTO is a slow-query record for the profiler endpoint.
@@ -179,7 +189,7 @@ func MapIndexStats(stats []collector.IndexStat) []IndexStatDTO {
 			DB:          s.DB,
 			Collection:  s.Collection,
 			Name:        s.Name,
-			KeySpec:     s.KeySpec,
+			KeySpec:     bsonDToMap(s.KeySpec),
 			AccessCount: s.AccessCount,
 			Since:       s.Since,
 		})
